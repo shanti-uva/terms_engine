@@ -337,7 +337,7 @@ module TermsEngine
           t.update(feature_id: new_f_id)
         else
           t.citations.each do |c|
-            new_c = new_a.citations.select{ |nc| nc.info_source == c.info_source }
+            new_c = new_t.citations.select{ |nc| nc.info_source == c.info_source }
             c.citable = new_t if new_c.nil?
           end
         end
