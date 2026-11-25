@@ -15,7 +15,7 @@ module TermsEngine
     # i.phonetic_systems.code/name, i.orthographic_systems.code/name, BOTH DEPRECATED, INSTEAD USE: i.feature_name_relations.relationship.code
     # i.feature_name_relations.parent_node, i.feature_name_relations.is_translation, 
     # i.feature_name_relations.is_phonetic, i.feature_name_relations.is_orthographic, BOTH DEPRECATED AND USELESS
-    # feature_relations.delete, [i.]feature_relations.related_feature.fid or [i.]feature_relations.related_feature.name,
+    # feature_relations.delete, feature_relations.delete.alpha, [i.]feature_relations.related_feature.fid or [i.]feature_relations.related_feature.name,
     # [i.]feature_relations.type.code, [i.]perspectives.code/name, feature_relations.replace
     # [i.]definitions.content, [i.]definitions.languages.code/name
     # [i].definitions.[j].model_sentence
