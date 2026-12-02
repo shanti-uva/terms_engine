@@ -354,7 +354,19 @@ module TermsEngine
           end
         end
       end
+      self.feature.all_child_relations.each do |r|
+        new_r = new_f.all_child_relations.where(child_node_id: r.child_node_id, feature_relation_type_id: r.feature_relation_type_id, perspective_id: r.perspective_id).first
+        if new_r.nil?
+          r.update(parent_node_id: new_f_id)
+        else
+          r.citations.each do |c|
+            new_c = new_r.citations.select{ |nc| nc.info_source == c.info_source }
+            c.citable = new_r if new_c.nil?
+          end
+        end
+      end
       self.feature.all_parent_relations.reload.destroy_all
+      self.feature.all_child_relations.reload.destroy_all
       self.feature.names.destroy_all
       self.feature.update(is_blank: true, is_public: false)
     end
