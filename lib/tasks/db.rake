@@ -19,14 +19,26 @@ namespace :terms_engine do
 
     namespace :export do
       schema_export_desc = "Export names.\n" +
-            "Syntax: rake terms_engine:db:export:names FID=fid | [FROM=fid] [TO=fid] | FILENAME=filename"
+            "Syntax: rake terms_engine:db:export:names PERSPECTIVE=perspective-code FID=fid | [FROM=fid] [TO=fid] | FILENAME=filename"
       desc schema_export_desc
       task names: :environment do
-        options = { from: ENV['FROM'], to: ENV['TO'], fid: ENV['FID'], filename: ENV['FILENAME']  }
+        options = { from: ENV['FROM'], to: ENV['TO'], fid: ENV['FID'], filename: ENV['FILENAME'], perspective_code: ENV['PERSPECTIVE'] }
         if options.values.any?
           TermsEngine::NameUtils.export(**options)
         else
           puts schema_export_desc
+        end
+      end
+      
+      schema_export_sort_desc = "Export names in alphabetical order.\n" +
+            "Syntax: rake terms_engine:db:export:sorted_names PERSPECTIVE=perspective-code [FROM=fid] [TO=fid]"
+      desc schema_export_sort_desc
+      task sorted_names: :environment do
+        options = { from: ENV['FROM'], to: ENV['TO'], perspective_code: ENV['PERSPECTIVE'] }
+        if options[:perspective_code].nil?
+          puts schema_export_desc
+        else
+          TermsEngine::NameUtils.sorted_export(**options)
         end
       end
       

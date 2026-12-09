@@ -10,10 +10,12 @@
     <h6><%= InfoSource.model_name.human(count: :many).titleize.s %></h6>
   </div>
   <div class="panel-body">
-    <div class="left highlight">
-<%= new_item_link [controller_name], ts('new.record', what: InfoSource.model_name.human.titleize) %> |
-<%= edit_item_link(prioritize_admin_info_sources_path, ts('change.record', what: t('priorit.ization_of', what: InfoSource.model_name.human(count: :many))).titleize) %>
-    </div>
+<% links = []
+   links << new_item_link(new_admin_info_source_path, ts('new.record', what: InfoSource.model_name.human.titleize)) if authorized? new_admin_info_source_path
+   links << 	edit_item_link(prioritize_admin_info_sources_path, ts('change.record', what: t('priorit.ization_of', what: InfoSource.model_name.human(count: :many))).titleize) if authorized? prioritize_admin_info_sources_path
+   if !links.empty? %>
+     <div class="left highlight"><%= links.join(' | ') %></div>
+<% end %>
 <% if @collection.empty? %>
 <%=  empty_collection_message %>
 <% else %>

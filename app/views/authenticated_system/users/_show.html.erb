@@ -13,4 +13,13 @@
        <li><%= link_to h(role.title).s, role %></li>
 <%   end %>
      </ul>
+<% end
+   collections = user.collections
+   if !collections.empty? %>
+     <p><b><%= Collection.model_name.human(:count => :many).titleize.s %>:</b></p>
+     <ul class="normal">
+<%   for collection in collections %>
+       <li><%= link_to h(collection.name).s, [:admin, collection] %></li>
+<%   end %>
+     </ul>
 <% end %>
