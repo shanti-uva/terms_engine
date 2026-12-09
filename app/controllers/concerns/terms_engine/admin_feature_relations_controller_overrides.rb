@@ -3,7 +3,7 @@ module TermsEngine
     protected
     
     def get_perspectives
-      @perspectives = parent_object.affiliations_by_user(AuthenticatedSystem::Current.user, descendants: true).collect(&:perspective).reject(&:is_public)
+      @perspectives = parent_object.affiliations_by_user(AuthenticatedSystem::Current.user, descendants: true).collect(&:perspective).reject(&:nil?).reject(&:is_public)
       @perspectives = Perspective.where(is_public: false).order(:name) if AuthenticatedSystem::Current.user.admin? || @perspectives.blank?
     end
 
