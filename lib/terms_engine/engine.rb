@@ -53,6 +53,12 @@ module TermsEngine
       SitemapsController.prepend TermsEngine::SitemapsControllerOverrides
       
       # Extending / overriding authenticated_system controllers
+      require_dependency 'authenticated_system/person'
+      require_dependency 'terms_engine/person_extensions'
+      AuthenticatedSystem::Person.include TermsEngine::PersonExtensions
+      require_dependency 'terms_engine/person_overrides'
+      AuthenticatedSystem::Person.prepend TermsEngine::PersonOverrides
+
       require_dependency 'authenticated_system/users_controller'
       require_dependency 'terms_engine/users_controller_overrides'
       AuthenticatedSystem::UsersController.prepend TermsEngine::UsersControllerOverrides

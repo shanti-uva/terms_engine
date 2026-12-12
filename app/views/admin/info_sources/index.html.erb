@@ -12,9 +12,9 @@
   <div class="panel-body">
 <% links = []
    links << new_item_link(new_admin_info_source_path, ts('new.record', what: InfoSource.model_name.human.titleize)) if authorized? new_admin_info_source_path
-   links << 	edit_item_link(prioritize_admin_info_sources_path, ts('change.record', what: t('priorit.ization_of', what: InfoSource.model_name.human(count: :many))).titleize) if authorized? prioritize_admin_info_sources_path
+   links << edit_item_link(prioritize_admin_info_sources_path, ts('change.record', what: t('priorit.ization_of', what: InfoSource.model_name.human(count: :many))).titleize) if authorized? prioritize_admin_info_sources_path
    if !links.empty? %>
-     <div class="left highlight"><%= links.join(' | ') %></div>
+     <div class="left highlight"><%= links.join(' | ').html_safe %></div>
 <% end %>
 <% if @collection.empty? %>
 <%=  empty_collection_message %>
